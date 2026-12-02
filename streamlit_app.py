@@ -18,7 +18,7 @@ st.markdown(
     unsafe_allow_html=True
 )
 
-with open("templates/index.html", "r", encoding="utf-8") as f:
+with open("index.html", "r", encoding="utf-8") as f:
     html_content = f.read()
 
 components.html(html_content, height=1100, scrolling=True)
