@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FinPulse Pro | Applied Finance Dashboard</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,sans-serif}
+body{background:#f0f4f8;color:#0f172a;line-height:1.5}
+.hero{background:linear-gradient(135deg,#090d16,#0f172a 55%,#1e3a8a);color:#fff;padding:1.4rem 2rem 3rem}
+.hero-in{max-width:1220px;margin:auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem}
+.tag{display:inline-block;padding:.2rem .7rem;border-radius:99px;font-size:.73rem;font-weight:600;background:rgba(255,255,255,.12);color:#6ee7b7;margin-right:.4rem}
+h1{font-size:1.5rem;font-weight:800;margin-top:.3rem}
+.sub{font-size:.84rem;color:#94a3b8}
+.btn{padding:.55rem 1rem;border:none;border-radius:8px;font-size:.83rem;font-weight:600;cursor:pointer;margin:.2rem}
+.b-em{background:#10b981;color:#fff}.b-bl{background:#2563eb;color:#fff}.b-gl{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.25)}
+.b-rm{background:#fee2e2;color:#b91c1c;padding:.25rem .55rem;font-size:.74rem;border-radius:5px;border:none;cursor:pointer}
+.nav{max-width:1220px;margin:-1.5rem auto 1.3rem;padding:0 1.2rem}
+.nav-box{background:#fff;border-radius:12px;padding:.4rem;display:flex;gap:.35rem;box-shadow:0 8px 20px rgba(15,23,42,.08);overflow-x:auto}
+.tab{flex:1;padding:.7rem;border:none;border-radius:8px;background:transparent;font-weight:600;color:#64748b;cursor:pointer;white-space:nowrap}
+.tab.on{background:#0f172a;color:#fff}
+.wrap{max-width:1220px;margin:auto;padding:0 1.2rem 3rem}
+.pane{display:none}.pane.on{display:block}
+.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:1.3rem}@media(max-width:920px){.grid{grid-template-columns:1fr}}
+.card{background:#fff;border-radius:12px;padding:1.35rem;box-shadow:0 2px 8px rgba(15,23,42,.05);border:1px solid #e2e8f0;margin-bottom:1.2rem}
+h2{font-size:1.05rem;color:#0f172a;margin-bottom:.2rem}
+.hint{font-size:.8rem;color:#64748b;margin-bottom:.9rem}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:.8rem}
+.fg{display:flex;flex-direction:column;gap:.25rem}
+label{font-size:.76rem;font-weight:600;color:#334155}
+input,select{padding:.52rem .68rem;border:1.5px solid #cbd5e1;border-radius:7px;font-size:.85rem;background:#f8fafc}
+.kgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.8rem}
+.kpi{background:#f8fafc;border:1px solid #e2e8f0;border-left:4px solid #2563eb;border-radius:9px;padding:.85rem}
+.kpi.em{border-left-color:#10b981}.kpi.pu{border-left-color:#8b5cf6}.kpi.am{border-left-color:#f59e0b}
+.kt{font-size:.7rem;font-weight:700;text-transform:uppercase;color:#64748b}
+.kv{font-size:1.25rem;font-weight:800;margin:.15rem 0}
+.ks{font-size:.72rem;color:#64748b}
+table{width:100%;border-collapse:collapse;font-size:.82rem;margin-top:.9rem}
+th{background:#f1f5f9;padding:.6rem;text-align:left;font-size:.71rem;text-transform:uppercase}
+td{padding:.6rem;border-top:1px solid #e2e8f0}
+.bdg{padding:.18rem .5rem;border-radius:99px;font-size:.71rem;font-weight:700}
+.eq{background:#dbeafe;color:#1e40af}.pr{background:#f3e8ff;color:#6b21a8}.db{background:#fef3c7;color:#92400e}
+.al{padding:.75rem .95rem;border-radius:8px;font-size:.83rem;margin-top:.85rem;display:none}
+.al.show{display:block}.err{background:#fef2f2;color:#991b1b;border:1px solid #fecaca}.ok{background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0}
+.drow{display:flex;align-items:center;gap:1.2rem;margin-top:1rem}
+.donut{width:110px;height:110px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.donut::after{content:attr(data-c);width:72px;height:72px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.8rem}
+.bars{display:flex;align-items:flex-end;gap:.5rem;height:115px;margin-top:.9rem;padding:.7rem;background:#f8fafc;border-radius:9px;border:1px solid #e2e8f0}
+.bcol{flex:1;display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-end}
+.bfill{width:100%;max-width:36px;background:#2563eb;border-radius:4px 4px 0 0;min-height:4px}
+.ccc{display:flex;height:24px;border-radius:7px;overflow:hidden;margin:.7rem 0;background:#e2e8f0}
+.cseg{display:flex;align-items:center;justify-content:center;color:#fff;font-size:.72rem;font-weight:700}
+ul{padding-left:1.2rem;font-size:.85rem;color:#334155}li{margin-bottom:.45rem}
+</style>
+</head>
+<body>
+
+<header class="hero"><div class="hero-in">
+  <div>
+    <span class="tag">● APPLIED FINANCE • FEDP ASSIGNMENT 2</span>
+    <span class="tag" id="apiBadge" style="color:#bfdbfe">Checking API...</span>
+    <h1>FinPulse Pro — Business Financial Dashboard</h1>
+    <p class="sub">Cost of Capital (WACC), Capital Budgeting & Working Capital Analytics</p>
+  </div>
+  <div>
+    <button class="btn b-em" onclick="loadDemo('startup')">✦ Alt 1: Startup Plan</button>
+    <button class="btn b-bl" onclick="loadDemo('sme')">✦ Alt 2: Indian SME Case</button>
+    <button class="btn b-gl" onclick="resetAll()">↺ Reset for Live Test</button>
+  </div>
+</div></header>
+
+<div class="nav"><div class="nav-box">
+  <button class="tab on" onclick="go('t1',this)">1. Cost of Capital (WACC)</button>
+  <button class="tab" onclick="go('t2',this)">2. Capital Budgeting</button>
+  <button class="tab" onclick="go('t3',this)">3. Working Capital Cycle</button>
+  <button class="tab" onclick="go('t4',this)">4. Case Study & Sustainability</button>
+</div></div>
+
+<main class="wrap">
+<section id="t1" class="pane on"><div class="grid">
+  <div class="card">
+    <h2>Capital Structure & Component Cost Builder</h2>
+    <p class="hint">Select source, verify category classification, and enter security terms.</p>
+    <div class="fgrid">
+      <div class="fg"><label>Capital Source</label><select id="cSrc" onchange="updLbl()">
+        <option value="equity_shares">Equity Share Capital</option><option value="retained_earnings">Retained Earnings</option>
+        <option value="pref_shares">Preference Share Capital</option><option value="debentures">Corporate Debentures</option><option value="term_loan">Bank Term Loan</option>
+      </select></div>
+      <div class="fg"><label>Category</label><select id="cCat"><option>Equity</option><option>Preference</option><option>Debt</option></select></div>
+      <div class="fg"><label>Amount (₹)</label><input type="number" id="cAmt" placeholder="3500000"></div>
+      <div class="fg"><label id="lRate">Dividend D₁ (₹)</label><input type="number" id="cRate" placeholder="14" step="0.01"></div>
+      <div class="fg"><label id="lPrice">Price / Proceeds P₀ (₹)</label><input type="number" id="cPrice" placeholder="100" step="0.01"></div>
+      <div class="fg" id="gGrow"><label>Growth g (%)</label><input type="number" id="cGrow" value="0" step="0.1"></div>
+      <div class="fg" id="gRed" style="display:none"><label>Redemption RV (₹)</label><input type="number" id="cRed" step="0.01"></div>
+      <div class="fg" id="gYrs" style="display:none"><label>Tenure n (Yrs)</label><input type="number" id="cYrs" value="0"></div>
+    </div>
+    <div style="margin-top:.8rem;display:flex;gap:.7rem;align-items:flex-end;flex-wrap:wrap">
+      <div class="fg" style="width:140px"><label>Tax Rate (%)</label><input type="number" id="tax" value="25" step="0.1" onchange="calcWacc()"></div>
+      <button class="btn b-bl" onclick="addSrc()">+ Add Instrument</button>
+    </div>
+    <div id="cAl" class="al"></div>
+    <table><thead><tr><th>Source</th><th>Class</th><th>Amount</th><th>Weight</th><th>Cost</th><th>Weighted</th><th></th></tr></thead><tbody id="cBody"></tbody></table>
+  </div>
+  <div>
+    <div class="card">
+      <h2>WACC Executive Summary</h2>
+      <div class="kgrid">
+        <div class="kpi"><div class="kt">Total Capital</div><div class="kv" id="kCap">₹0</div><div class="ks">100% Weight</div></div>
+        <div class="kpi em"><div class="kt">Overall WACC</div><div class="kv" style="color:#059669" id="kWacc">0.00%</div><div class="ks">Hurdle Rate</div></div>
+      </div>
+      <div class="drow">
+        <div id="donut" class="donut" data-c="0%"></div>
+        <div style="font-size:.83rem;flex:1">
+          <div>● Equity: <b id="lEq">0%</b></div>
+          <div>● Preference: <b id="lPr">0%</b></div>
+          <div>● Debt: <b id="lDb">0%</b></div>
+        </div>
+      </div>
+      <button class="btn b-em" style="width:100%;margin-top:1rem" onclick="useWacc()">Apply WACC to Capital Budgeting →</button>
+    </div>
+    <div class="card"><h2>Formulas Applied</h2><ul>
+      <li><b>Equity (Kₑ):</b> (D₁ ÷ P₀) + g</li>
+      <li><b>Preference (Kₚ):</b> [Dₚ + (RV − NP)/n] ÷ [(RV + NP)/2]</li>
+      <li><b>Debt (Kₔ):</b> [I(1 − T) + (RV − NP)/n] ÷ [(RV + NP)/2]</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<section id="t2" class="pane"><div class="grid">
+  <div class="card">
+    <h2>Capital Budgeting Inputs</h2>
+    <div class="fgrid">
+      <div class="fg"><label>Initial Outlay CF₀ (₹)</label><input type="number" id="bInv" value="5000000"></div>
+      <div class="fg"><label>Discount Rate / WACC (%)</label><input type="number" id="bRate" value="12.05" step="0.01"></div>
+      <div class="fg"><label>Project Years</label><input type="number" id="bYrs" value="5" min="1" max="15" onchange="genCF()"></div>
+      <div class="fg"><label>Salvage Value (₹)</label><input type="number" id="bSal" value="400000"></div>
+    </div>
+    <div id="cfBox" class="fgrid" style="margin-top:.8rem"></div>
+    <button class="btn b-bl" style="margin-top:.8rem" onclick="calcCB()">Run Feasibility Appraisal</button>
+    <div id="bAl" class="al"></div>
+    <table><thead><tr><th>Year</th><th>Inflow</th><th>PVF</th><th>PV</th><th>Cum CF</th><th>Cum PV</th></tr></thead><tbody id="bBody"></tbody></table>
+  </div>
+  <div>
+    <div class="card">
+      <h2>Appraisal Scorecard</h2>
+      <div class="kgrid">
+        <div class="kpi em"><div class="kt">NPV</div><div class="kv" id="rNpv">₹0</div><div class="ks">Accept &gt; 0</div></div>
+        <div class="kpi"><div class="kt">IRR</div><div class="kv" id="rIrr">0%</div><div class="ks">Accept &gt; WACC</div></div>
+        <div class="kpi pu"><div class="kt">Profitability Index</div><div class="kv" id="rPi">0x</div><div class="ks">Accept &gt; 1.0x</div></div>
+        <div class="kpi am"><div class="kt">Payback</div><div class="kv" id="rPb">-</div><div class="ks">Undiscounted</div></div>
+        <div class="kpi"><div class="kt">Disc. Payback</div><div class="kv" id="rDpb">-</div><div class="ks">Time-adjusted</div></div>
+        <div class="kpi"><div class="kt">ARR</div><div class="kv" id="rArr">0%</div><div class="ks">Avg Profit/Inv</div></div>
+      </div>
+      <div id="pvBars" class="bars"></div>
+      <div id="bRec" class="al show ok">Click Run Feasibility Appraisal.</div>
+    </div>
+  </div>
+</div></section>
+
+<section id="t3" class="pane"><div class="grid">
+  <div class="card">
+    <h2>Working Capital Cycle Inputs</h2>
+    <div class="fgrid">
+      <div class="fg"><label>Annual COGS (₹)</label><input type="number" id="wCost" value="9600000"></div>
+      <div class="fg"><label>Annual Credit Sales (₹)</label><input type="number" id="wSale" value="14400000"></div>
+      <div class="fg"><label>Raw Material (₹)</label><input type="number" id="wRm" value="800000"></div>
+      <div class="fg"><label>Work-in-Progress (₹)</label><input type="number" id="wWip" value="400000"></div>
+      <div class="fg"><label>Finished Goods (₹)</label><input type="number" id="wFg" value="700000"></div>
+      <div class="fg"><label>Debtors (₹)</label><input type="number" id="wDeb" value="2100000"></div>
+      <div class="fg"><label>Creditors (₹)</label><input type="number" id="wCred" value="900000"></div>
+      <div class="fg"><label>Days/Year</label><select id="wDays"><option>365</option><option>360</option></select></div>
+    </div>
+    <button class="btn b-bl" style="margin-top:.8rem" onclick="calcWC()">Compute Working Capital</button>
+    <div id="wAl" class="al"></div>
+  </div>
+  <div>
+    <div class="card">
+      <h2>Cash Conversion Cycle</h2>
+      <div class="kgrid">
+        <div class="kpi am"><div class="kt">Inventory Days</div><div class="kv" id="rInv">0 d</div><div class="ks" id="rInvSub">RM/WIP/FG</div></div>
+        <div class="kpi"><div class="kt">Debtors Days</div><div class="kv" id="rDeb">0 d</div><div class="ks">Collection</div></div>
+        <div class="kpi pu"><div class="kt">Creditors Days</div><div class="kv" id="rCred">0 d</div><div class="ks">Deferral</div></div>
+        <div class="kpi em"><div class="kt">Net Cycle (CCC)</div><div class="kv" style="color:#059669" id="rCcc">0 d</div><div class="ks">Inv+Deb-Cred</div></div>
+      </div>
+      <div class="ccc"><div id="sInv" class="cseg" style="background:#f59e0b;width:50%">Inv</div><div id="sDeb" class="cseg" style="background:#2563eb;width:50%">Deb</div></div>
+      <div style="display:flex;justify-content:space-between;font-size:.9rem"><span>Net Working Capital Required:</span><b id="rNwc">₹0</b></div>
+    </div>
+    <div class="card"><h2>Optimization Measures</h2><ul id="wTips"></ul></div>
+  </div>
+</div></section>
+
+<section id="t4" class="pane"><div class="grid">
+  <div class="card"><h2>Alternative 1: 'My Startup, My Numbers' (EcoPack Bio-Ventures)</h2><ul>
+    <li><b>Capex & Funding:</b> ₹50L Capex financed by ₹35L Equity (14%) + ₹15L Green Loan (10% pre-tax, 7.5% after-tax) → <b>WACC = 12.05%</b>.</li>
+    <li><b>Feasibility:</b> Positive NPV (> ₹14.5L), IRR 21.8%, Net Working Capital ₹31.0L.</li>
+    <li><b>Sustainability:</b> Converts sugarcane bagasse waste into biodegradable tableware, solar-assisted curing, and fair-price farmer contracts.</li>
+  </ul></div>
+  <div class="card"><h2>Alternative 2: Indian SME Case (Precision Auto-Tech Pvt. Ltd.)</h2><ul>
+    <li><b>Capital Mix:</b> Equity, retained earnings, 9% preference shares, and 10.5% debentures (WACC = 11.79%).</li>
+    <li><b>Expansion & WC:</b> ₹1.20 Cr CNC line upgrade; manages 65-day OEM receivables via TReDS bill discounting.</li>
+    <li><b>Sustainability:</b> Closed-loop coolant filtration, 92% metal scrap recycling, and ISO 45001 safety compliance.</li>
+  </ul></div>
+</div></section>
+</main>
+
+<script>
+let srcs=[];
+const map={equity_shares:["Equity Share Capital","Equity"],retained_earnings:["Retained Earnings","Equity"],pref_shares:["Preference Share Capital","Preference"],debentures:["Corporate Debentures","Debt"],term_loan:["Bank Term Loan","Debt"]};
+const inr=n=>"₹"+Math.round(n).toLocaleString("en-IN");
+const al=(id,m,t="err")=>{const e=document.getElementById(id);e.className="al show "+t;e.innerHTML=m};
+function go(id,b){document.querySelectorAll(".pane").forEach(p=>p.classList.remove("on"));document.querySelectorAll(".tab").forEach(x=>x.classList.remove("on"));document.getElementById(id).classList.add("on");b.classList.add("on")}
+function updLbl(){const s=document.getElementById("cSrc").value,eq=s==="equity_shares"||s==="retained_earnings";document.getElementById("lRate").textContent=eq?"Dividend D₁ (₹)":"Annual Dividend/Interest (₹)";document.getElementById("gGrow").style.display=eq?"flex":"none";document.getElementById("gRed").style.display=eq?"none":"flex";document.getElementById("gYrs").style.display=eq?"none":"flex"}
+function addSrc(){
+  document.getElementById("cAl").className="al";
+  const k=document.getElementById("cSrc").value,cat=document.getElementById("cCat").value,amt=+document.getElementById("cAmt").value,r=+document.getElementById("cRate").value,p=+document.getElementById("cPrice").value,g=+document.getElementById("cGrow").value||0,rv=+document.getElementById("cRed").value||p,y=+document.getElementById("cYrs").value||0;
+  if(!amt||amt<=0||isNaN(r)||r<0||!p||p<=0){al("cAl","Enter valid positive values.");return}
+  if(cat!==map[k][1]){al("cAl",`Classification Error: ${map[k][0]} belongs under <b>${map[k][1]}</b>.`);return}
+  srcs.push({id:Date.now()+Math.random(),name:map[k][0],category:cat,amount:amt,rateVal:r,priceVal:p,growth:g,redeem:rv,years:y});
+  calcWacc();al("cAl",`Added ${map[k][0]}.`,"ok");
+}
+function rmSrc(id){srcs=srcs.filter(s=>s.id!==id);calcWacc()}
+async function calcWacc(){
+  const T=+document.getElementById("tax").value||0;
+  if(!srcs.length){renderWacc([],0,0);return}
+  try{const res=await fetch("/api/wacc",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({sources:srcs,tax_rate:T})});if(res.ok){const d=await res.json();renderWacc(d.breakdown,d.total_capital,d.wacc_pct);return}}catch(_){}
+  const tot=srcs.reduce((a,b)=>a+b.amount,0);let wacc=0;
+  const br=srcs.map(s=>{const w=s.amount/tot;let c=0;if(s.category==="Equity")c=(s.rateVal/s.priceVal)*100+s.growth;else if(s.category==="Preference")c=s.years>0?((s.rateVal+(s.redeem-s.priceVal)/s.years)/((s.redeem+s.priceVal)/2))*100:(s.rateVal/s.priceVal)*100;else{const i=s.rateVal*(1-T/100);c=s.years>0?((i+(s.redeem-s.priceVal)/s.years)/((s.redeem+s.priceVal)/2))*100:(i/s.priceVal)*100}wacc+=w*c;return{name:s.name,category:s.category,amount:s.amount,weight_pct:w*100,after_tax_cost_pct:c,weighted_cost_pct:w*c}});
+  renderWacc(br,tot,wacc);
+}
+function renderWacc(br,tot,wacc){
+  const tb=document.getElementById("cBody");tb.innerHTML="";let eq=0,pr=0,db=0;
+  br.forEach((x,i)=>{if(x.category==="Equity")eq+=x.amount;if(x.category==="Preference")pr+=x.amount;if(x.category==="Debt")db+=x.amount;const cl=x.category==="Equity"?"eq":(x.category==="Preference"?"pr":"db");tb.innerHTML+=`<tr><td><b>${x.name}</b></td><td><span class="bdg ${cl}">${x.category}</span></td><td>${inr(x.amount)}</td><td>${x.weight_pct.toFixed(1)}%</td><td>${x.after_tax_cost_pct.toFixed(2)}%</td><td><b>${x.weighted_cost_pct.toFixed(2)}%</b></td><td><button class="b-rm" onclick="rmSrc(${srcs[i].id})">✕</button></td></tr>`});
+  document.getElementById("kCap").textContent=inr(tot);document.getElementById("kWacc").textContent=wacc.toFixed(2)+"%";document.getElementById("kWacc").dataset.v=wacc.toFixed(2);
+  const ep=tot?eq/tot*100:0,pp=tot?pr/tot*100:0,dp=tot?db/tot*100:0;
+  document.getElementById("lEq").textContent=ep.toFixed(1)+"%";document.getElementById("lPr").textContent=pp.toFixed(1)+"%";document.getElementById("lDb").textContent=dp.toFixed(1)+"%";
+  const dn=document.getElementById("donut");dn.dataset.c=wacc.toFixed(1)+"%";dn.style.background=tot?`conic-gradient(#2563eb 0% ${ep}%,#8b5cf6 ${ep}% ${ep+pp}%,#f59e0b ${ep+pp}% 100%)`:"#e2e8f0";
+}
+function useWacc(){const v=+document.getElementById("kWacc").dataset.v||0;if(v<=0){al("cAl","Add a capital source first.");return}document.getElementById("bRate").value=v;go("t2",document.querySelectorAll(".tab")[1]);calcCB()}
+function genCF(pre=null){const n=+document.getElementById("bYrs").value||5,box=document.getElementById("cfBox"),old=[...document.querySelectorAll(".cfi")].map(i=>i.value);box.innerHTML="";for(let t=1;t<=n;t++){const v=pre&&pre[t-1]!==undefined?pre[t-1]:(old[t-1]||1500000);box.innerHTML+=`<div class="fg"><label>Year ${t} CF (₹)</label><input type="number" class="cfi" value="${v}"></div>`}}
+async function calcCB(){
+  document.getElementById("bAl").className="al";
+  const cf0=+document.getElementById("bInv").value,rp=+document.getElementById("bRate").value,sal=+document.getElementById("bSal").value||0,raw=[...document.querySelectorAll(".cfi")].map(i=>+i.value||0);
+  if(!cf0||cf0<=0||isNaN(rp)||rp<0){al("bAl","Enter valid Initial Outlay and Discount Rate.");return}
+  let d=null;try{const r=await fetch("/api/capital-budgeting",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({initial_investment:cf0,discount_rate:rp,salvage_value:sal,cash_flows:raw})});if(r.ok)d=await r.json()}catch(_){}
+  if(!d){
+    const r=rp/100,fl=[...raw],n=fl.length;if(n)fl[n-1]+=sal;let pvs=0,cc=-cf0,cp=-cf0,pb=null,dpb=null,sch=[];
+    fl.forEach((cf,i)=>{const t=i+1,pvf=1/Math.pow(1+r,t),pv=cf*pvf;pvs+=pv;const pcc=cc;cc+=cf;if(pb===null&&cc>=0&&cf>0)pb=(t-1)+Math.abs(pcc)/cf;const pcp=cp;cp+=pv;if(dpb===null&&cp>=0&&pv>0)dpb=(t-1)+Math.abs(pcp)/pv;sch.push({year:t,cash_inflow:cf,pv_factor:pvf,present_value:pv,cumulative_cf:cc,cumulative_pv:cp})});
+    let lo=-.5,hi=5;const npvF=x=>-cf0+fl.reduce((a,c,t)=>a+c/Math.pow(1+x,t+1),0);let irr=null;if(npvF(lo)*npvF(hi)<=0){for(let i=0;i<70;i++){const m=(lo+hi)/2;npvF(m)>0?lo=m:hi=m}irr=(lo+hi)/2*100}
+    const npv=pvs-cf0,pi=pvs/cf0,arr=(((fl.reduce((a,b)=>a+b,0)-sal)/n-(cf0-sal)/n)/cf0)*100;
+    d={npv,irr_pct:irr,profitability_index:pi,payback_years:pb,discounted_payback_years:dpb,arr_pct:arr,feasible:npv>0&&pi>1,schedule:sch};
+  }
+  const tb=document.getElementById("bBody"),bars=document.getElementById("pvBars");tb.innerHTML="";bars.innerHTML="";
+  const mx=Math.max(...d.schedule.map(s=>s.present_value),1);
+  d.schedule.forEach(s=>{tb.innerHTML+=`<tr><td>Y${s.year}</td><td>${inr(s.cash_inflow)}</td><td>${s.pv_factor.toFixed(4)}</td><td>${inr(s.present_value)}</td><td>${inr(s.cumulative_cf)}</td><td><b>${inr(s.cumulative_pv)}</b></td></tr>`;bars.innerHTML+=`<div class="bcol"><div style="font-size:.66rem;font-weight:700">${(s.present_value/1e5).toFixed(1)}L</div><div class="bfill" style="height:${Math.max(s.present_value/mx*100,5)}%"></div><div style="font-size:.68rem">Y${s.year}</div></div>`});
+  document.getElementById("rNpv").textContent=inr(d.npv);document.getElementById("rIrr").textContent=d.irr_pct!==null?d.irr_pct.toFixed(2)+"%":"N/A";
+  document.getElementById("rPi").textContent=d.profitability_index.toFixed(2)+"x";document.getElementById("rPb").textContent=d.payback_years?d.payback_years.toFixed(2)+"y":"-";
+  document.getElementById("rDpb").textContent=d.discounted_payback_years?d.discounted_payback_years.toFixed(2)+"y":"-";document.getElementById("rArr").textContent=d.arr_pct.toFixed(2)+"%";
+  const rec=document.getElementById("bRec");rec.className=d.feasible?"al show ok":"al show err";rec.innerHTML=d.feasible?`<b>ACCEPT PROJECT:</b> Positive NPV (${inr(d.npv)}) & PI > 1.0`:`<b>REJECT PROJECT:</b> Negative NPV (${inr(d.npv)})`;
+}
+async function calcWC(){
+  document.getElementById("wAl").className="al";
+  const p={production_cost:+document.getElementById("wCost").value,credit_sales:+document.getElementById("wSale").value,raw_material:+document.getElementById("wRm").value||0,wip:+document.getElementById("wWip").value||0,finished_goods:+document.getElementById("wFg").value||0,debtors:+document.getElementById("wDeb").value||0,creditors:+document.getElementById("wCred").value||0,days_in_year:+document.getElementById("wDays").value||365};
+  if(!p.production_cost||!p.credit_sales){al("wAl","Enter positive COGS and Credit Sales.");return}
+  let d=null;try{const r=await fetch("/api/working-capital",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(p)});if(r.ok)d=await r.json()}catch(_){}
+  if(!d){
+    const rm=p.raw_material/p.production_cost*p.days_in_year,wp=p.wip/p.production_cost*p.days_in_year,fg=p.finished_goods/p.production_cost*p.days_in_year,inv=rm+wp+fg,deb=p.debtors/p.credit_sales*p.days_in_year,cr=p.creditors/p.production_cost*p.days_in_year;
+    d={rm_days:Math.round(rm),wip_days:Math.round(wp),fg_days:Math.round(fg),inventory_holding_days:inv,debtors_collection_days:deb,creditors_payment_days:cr,cash_conversion_cycle_days:inv+deb-cr,net_working_capital:p.raw_material+p.wip+p.finished_goods+p.debtors-p.creditors,suggestions:[deb>45?"Offer early-payment discounts or TReDS invoice discounting.":"Receivables cycle healthy.",inv>60?"Adopt EOQ & JIT inventory controls.":"Inventory holding balanced.",cr<35?"Negotiate 45–60 day supplier credit terms.":"Supplier credit optimal."]};
+  }
+  document.getElementById("rInv").textContent=d.inventory_holding_days.toFixed(1)+" d";document.getElementById("rInvSub").textContent=`RM ${d.rm_days}d | WIP ${d.wip_days}d | FG ${d.fg_days}d`;
+  document.getElementById("rDeb").textContent=d.debtors_collection_days.toFixed(1)+" d";document.getElementById("rCred").textContent=d.creditors_payment_days.toFixed(1)+" d";
+  document.getElementById("rCcc").textContent=d.cash_conversion_cycle_days.toFixed(1)+" d";
+  document.getElementById("rNwc").textContent=inr(d.net_working_capital);
+  const g=Math.max(d.inventory_holding_days+d.debtors_collection_days,1);
+  document.getElementById("sInv").style.width=(d.inventory_holding_days/g*100)+"%";
+  document.getElementById("sDeb").style.width=(d.debtors_collection_days/g*100)+"%";
+  document.getElementById("wTips").innerHTML=d.suggestions.map(x=>`<li>${x}</li>`).join("");
+}
+function loadDemo(t){
+  srcs=[];
+  if(t==="startup"){
+    document.getElementById("tax").value=25;
+    srcs.push({id:1,name:"Equity Share Capital",category:"Equity",amount:3500000,rateVal:14,priceVal:100,growth:0,redeem:100,years:0},{id:2,name:"Bank Term Loan",category:"Debt",amount:1500000,rateVal:10,priceVal:100,growth:0,redeem:100,years:0});
+    calcWacc();document.getElementById("bInv").value=5000000;document.getElementById("bRate").value=12.05;document.getElementById("bYrs").value=5;document.getElementById("bSal").value=400000;genCF([1200000,1600000,2000000,2200000,2500000]);calcCB();
+    document.getElementById("wCost").value=9600000;document.getElementById("wSale").value=14400000;document.getElementById("wRm").value=800000;document.getElementById("wWip").value=400000;document.getElementById("wFg").value=700000;document.getElementById("wDeb").value=2100000;document.getElementById("wCred").value=900000;calcWC();
+  }else{
+    document.getElementById("tax").value=25.17;
+    srcs.push({id:1,name:"Equity Share Capital",category:"Equity",amount:6000000,rateVal:12,priceVal:100,growth:3,redeem:100,years:0},{id:2,name:"Retained Earnings",category:"Equity",amount:2500000,rateVal:14,priceVal:100,growth:0,redeem:100,years:0},{id:3,name:"Preference Share Capital",category:"Preference",amount:1500000,rateVal:9,priceVal:100,growth:0,redeem:100,years:0},{id:4,name:"Corporate Debentures",category:"Debt",amount:4000000,rateVal:10.5,priceVal:100,growth:0,redeem:100,years:5});
+    calcWacc();document.getElementById("bInv").value=12000000;document.getElementById("bRate").value=11.79;document.getElementById("bYrs").value=6;document.getElementById("bSal").value=1000000;genCF([2800000,3200000,3600000,3800000,4000000,4200000]);calcCB();
+    document.getElementById("wCost").value=36000000;document.getElementById("wSale").value=48000000;document.getElementById("wRm").value=3800000;document.getElementById("wWip").value=2200000;document.getElementById("wFg").value=3100000;document.getElementById("wDeb").value=8600000;document.getElementById("wCred").value=3100000;calcWC();
+  }
+}
+function resetAll(){srcs=[];renderWacc([],0,0);["bInv","bRate","wCost","wSale","wRm","wWip","wFg","wDeb","wCred"].forEach(i=>document.getElementById(i).value="");genCF([0,0,0,0,0]);document.getElementById("bBody").innerHTML="";document.getElementById("pvBars").innerHTML=""}
+fetch("/api/health").then(r=>{if(r.ok)document.getElementById("apiBadge").textContent="● Python Flask API Connected"}).catch(()=>{});
+updLbl();loadDemo("startup");
+</script>
+</body></html>
